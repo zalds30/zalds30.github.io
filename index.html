@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaldy Delos Reyes | IT Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #3498db;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+        
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-bar {
+            width: 60px;
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+        
+        /* Projects Section */
+        #projects {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 3rem;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+        }
+        
+        .project-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .project-body {
+            padding: 2rem;
+        }
+        
+        .project-body h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .project-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .project-body ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .project-body ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content .company {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-content .period {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, var(--dark) 0%, #34495e 100%);
+            color: white;
+        }
+        
+        #contact .section-title {
+            color: white;
+        }
+        
+        #contact .section-title::after {
+            background: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .contact-card a:hover {
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            nav a {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>ZALDY DELOS REYES</h1>
+            <p class="tagline">IT Professional | Software Developer | Technical Support Specialist</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="https://github.com/zalds30" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Hello! I'm Zaldy, an IT professional with nearly 3 years of hands-on experience in technical support, software development, and network troubleshooting. Based in Lala, Lanao del Norte, Philippines.</p>
+                <p>I specialize in developing efficient software solutions, maintaining IT infrastructure, and providing exceptional technical support. My experience spans from building healthcare management systems to optimizing network operations.</p>
+                <p>I'm passionate about leveraging technology to solve real-world problems and continuously expanding my technical expertise.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Clients Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Devices Maintained</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">System Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>💻 Software Development</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>C# / .NET</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                    </li>
+                    <li>
+                        <span>Windows Forms</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                    </li>
+                    <li>
+                        <span>Object-Oriented Programming</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
+                    </li>
+                    <li>
+                        <span>Debugging</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3>🗄️ Database Management</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>MySQL</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                    </li>
+                    <li>
+                        <span>SQL Server</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
+                    </li>
+                    <li>
+                        <span>Database Design</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div>
+                    </li>
+                    <li>
+                        <span>Query Optimization</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3>🔧 Technical Support</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>Hardware Troubleshooting</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </li>
+                    <li>
+                        <span>Software Installation</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                    </li>
+                    <li>
+                        <span>Network Configuration</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
+                    </li>
+                    <li>
+                        <span>System Optimization</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3>🛠️ Tools & Technologies</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>Visual Studio</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                    </li>
+                    <li>
+                        <span>MS Office Suite</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </li>
+                    <li>
+                        <span>Windows OS</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </li>
+                    <li>
+                        <span>Git Version Control</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 65%"></div></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        
+        <div class="project-card">
+            <div class="project-header">
+                <h3>📦 Advanced Inventory Management System</h3>
+                <p style="opacity: 0.9; margin-top: 0.5rem;">Comprehensive Inventory System for Student Capstone Projects (Freelance Consulting)</p>
+                <div class="project-meta">
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">Windows Forms</span>
+                    <span class="tech-tag">SQL Server</span>
+                    <span class="tech-tag">.NET Framework</span>
+                    <span class="tech-tag">FIFO Algorithm</span>
+                </div>
+            </div>
+            
+            <div class="project-body">
+                <h4>📋 Project Overview</h4>
+                <p>Developed a full-featured inventory management system as a freelance consultant for college students' capstone project in 2025. The system provides complete inventory control with role-based access, stock tracking, expiry monitoring, and comprehensive reporting capabilities.</p>
+                
+                <h4 style="margin-top: 2rem;">🔐 Authentication & Authorization</h4>
+                <ul>
+                    <li><strong>Multi-level User Roles:</strong> Admin, Super Admin, and Staff with hierarchical permissions</li>
+                    <li><strong>Role-based Access Control:</strong> Admin and Super Admin have full system access</li>
+                    <li><strong>Secure Login System:</strong> Protected authentication with session management</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem;">✨ Core Features</h4>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <strong>📦 Product Management</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Full CRUD operations - Add, Update, Delete products with search functionality</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>🏷️ Category Management</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Organize products by categories with complete CRUD operations</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>🚚 Supplier Management</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Maintain supplier database with entry and management system</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📤 Stock Out Management</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Process outgoing stock with product, quantity, supplier, and date selection</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📥 Stock In Management</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Record incoming inventory with complete transaction details</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>🔄 Stock Updates</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Set new quantity or add to existing stock with supplier tracking</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📊 FIFO Stock Cards</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">First-In-First-Out tracking with balance calculation and status monitoring</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>⚠️ Expiry Tracking</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Monitor expired, good, and soon-to-expire products by category</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📈 Dashboard Analytics</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Real-time metrics for total products, critical items, and fast-moving stock</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📝 User Activity Logs</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Track user login activity with date and time stamps</p>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 2rem;">🎯 Technical Highlights</h4>
+                <ul>
+                    <li><strong>Inventory Methodology:</strong> Implemented FIFO (First-In-First-Out) algorithm for stock management</li>
+                    <li><strong>Stock Tracking:</strong> Real-time balance calculation with automatic updates</li>
+                    <li><strong>Stock Operations:</strong> Three-mode update system (Set New Quantity, Add to Existing, Manual Entry)</li>
+                    <li><strong>Expiry Management:</strong> Automated categorization of product status (Good, Expired Soon, Expired)</li>
+                    <li><strong>Search & Filter:</strong> Advanced search capabilities across all modules</li>
+                    <li><strong>Data Validation:</strong> Input validation for all transaction entries</li>
+                    <li><strong>Reporting System:</strong> Comprehensive reports for stock cards and transaction history</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem;">📊 Dashboard Metrics</h4>
+                <ul>
+                    <li><strong>Total Products:</strong> Overview of entire inventory count</li>
+                    <li><strong>Critical Point Items:</strong> Low stock alerts and warnings</li>
+                    <li><strong>Fast Moving Products:</strong> Analytics on high-turnover items</li>
+                    <li><strong>User Activity Logs:</strong> Login history with date and time tracking</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem;">💼 Consulting Impact</h4>
+                <ul>
+                    <li>Successfully delivered complete inventory solution for 3 student groups</li>
+                    <li>Provided technical consultation and system architecture guidance</li>
+                    <li>Mentored students on software development best practices</li>
+                    <li>Implemented enterprise-level features for academic capstone requirements</li>
+                    <li>Delivered comprehensive documentation and user training</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="project-card" style="margin-top: 3rem;">
+            <div class="project-header">
+                <h3>🏥 Vaccination Information Management System</h3>
+                <p style="opacity: 0.9; margin-top: 0.5rem;">Healthcare Management System developed during COVID-19 Pandemic</p>
+                <div class="project-meta">
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">Windows Forms</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">.NET Framework</span>
+                </div>
+            </div>
+            
+            <div class="project-body">
+                <h4>📋 Project Overview</h4>
+                <p>A comprehensive vaccination management system deployed at the Rural Health Unit (RHU) of Municipality of Lala during the COVID-19 pandemic. The system streamlined vaccine distribution, patient tracking, and reporting processes for efficient healthcare delivery.</p>
+                
+                <h4 style="margin-top: 2rem;">🔐 Security Features</h4>
+                <ul>
+                    <li><strong>User Authentication:</strong> Secure login system for authorized staff members only</li>
+                    <li><strong>Access Control:</strong> Only authenticated staff can enter and modify patient vaccination records</li>
+                    <li><strong>Data Protection:</strong> Ensures patient data confidentiality and system security</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem;">✨ Key Features</h4>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <strong>Patient Registration</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Complete patient information management and record keeping</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Vaccine Scheduling</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Track vaccination dates and appointment times</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Daily Reports</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Auto-generate end-of-day vaccination statistics</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Category Filtering</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Filter records by user-defined categories</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Registration Tracking</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Monitor daily registration counts</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>Vaccination Monitoring</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Track number of vaccinated individuals</p>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 2rem;">🎯 Technical Implementation</h4>
+                <ul>
+                    <li><strong>Frontend:</strong> Developed using C# Windows Forms for intuitive desktop interface</li>
+                    <li><strong>Backend:</strong> Implemented robust business logic with C# .NET Framework</li>
+                    <li><strong>Database:</strong> MySQL database for secure and efficient data storage</li>
+                    <li><strong>Reporting:</strong> Automated report generation with customizable filters</li>
+                    <li><strong>Data Integrity:</strong> Ensured 100% data accuracy and confidentiality</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem;">📊 Impact & Results</h4>
+                <ul>
+                    <li>Successfully deployed during critical pandemic period</li>
+                    <li>Streamlined vaccination process for hundreds of patients</li>
+                    <li>Reduced manual paperwork and administrative burden</li>
+                    <li>Provided real-time tracking and reporting capabilities</li>
+                    <li>Enhanced data accuracy and record management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Freelance Software Developer & Consultant</h3>
+                    <div class="company">Self-Employed</div>
+                    <div class="period">January 2025 - Present</div>
+                    <p>Providing software development consulting services for student capstone projects. Developed comprehensive inventory management system for 3 client groups, including technical guidance and mentoring on software architecture and best practices.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>IT Staff</h3>
+                    <div class="company">Solidmark Tubod</div>
+                    <div class="period">September 2023 - July 2024</div>
+                    <p>Maintained office IT infrastructure, provided technical support, and managed business operations documentation.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Junior Software Developer</h3>
+                    <div class="company">Infosoft Consulting Corp. (Remote)</div>
+                    <div class="period">February 2022 - October 2022</div>
+                    <p>Developed custom software solutions, debugged applications, and implemented backend optimizations.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Data Encoder - RHU</h3>
+                    <div class="company">Municipality of Lala</div>
+                    <div class="period">February 2021 - January 2022</div>
+                    <p>Developed Vaccination Management System and managed IT systems during COVID-19 pandemic response.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Computer Technician</h3>
+                    <div class="company">Lanao Computer Wizmaster</div>
+                    <div class="period">September 2016 - February 2017</div>
+                    <p>Diagnosed and repaired hardware/software issues, performed system maintenance for 100+ devices.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Professional DJ & Audio Technician</h3>
+                    <div class="company">Freelance</div>
+                    <div class="period">2012 - Present</div>
+                    <p>Provided DJ services and audio technical support for weddings, corporate events, and private celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Let's discuss how I can contribute to your team!</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:zalddfox26@gmail.com">zalddfox26@gmail.com</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Phone</h3>
+                <a href="tel:+639944375842">+63 994 437 5842</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Location</h3>
+                <p>Lala, Lanao del Norte<br>Philippines 9211</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <a href="https://www.linkedin.com/in/zaldy-delos-reyes-43b49028a" target="_blank">View Profile</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">💻</div>
+                <h3>GitHub</h3>
+                <a href="https://github.com/zalds30" target="_blank">@zalds30</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Zaldy Delos Reyes. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">IT Professional | Software Developer | Technical Support Specialist</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease
